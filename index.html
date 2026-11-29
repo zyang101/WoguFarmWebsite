@@ -239,6 +239,28 @@
           <figcaption><span class="tag">参考</span>同一本策划里的民宿意向：散落在林间的小院。</figcaption>
         </figure>
       </div>
+      <p class="strip-lead">主楼：现在的样子，和设想中的三层。</p>
+      <div class="drafts building-pair">
+        <figure class="draft">
+          <img src="images/bridge.jpg" width="1600" height="1067" alt="木桥越过门前的池塘，通向现在的白墙主楼" loading="lazy">
+          <figcaption><span class="tag">实景</span>现在的主楼。两层白墙，平顶。</figcaption>
+        </figure>
+        <figure class="draft">
+          <img src="images/main-building-concept.jpg" width="1024" height="576" alt="设想中的三层主楼：石砌基座向上收成Ｕ形，中层白墙，上层木构灰瓦" loading="lazy">
+          <figcaption><span class="tag">示意</span>设想中的三层：石砌基座自下而上收，上层木构与仿古瓦。尚未建成。</figcaption>
+        </figure>
+      </div>
+      <p class="strip-lead">长廊：现在的样子，和柴火灶的设想。</p>
+      <div class="drafts building-pair">
+        <figure class="draft">
+          <img src="images/site-corridor.jpg" width="830" height="509" alt="现在的仿古长廊，灰瓦屋顶，廊里还比较空" loading="lazy">
+          <figcaption><span class="tag">实景</span>现在的仿古长廊。</figcaption>
+        </figure>
+        <figure class="draft">
+          <img src="images/corridor-firewood-concept.jpg" width="1024" height="627" alt="设想中的长廊柴火灶：廊里一排灶台，有人在烧鸡鱼鸭" loading="lazy">
+          <figcaption><span class="tag">示意</span>廊里做柴火灶，鸡、鱼、鸭自助现烧。尚未建成。</figcaption>
+        </figure>
+      </div>
       <p class="strip-lead">可以落到地上的几类场景。</p>
       <ul class="scenes">
         <li>
@@ -712,26 +734,122 @@
       var track = strip.querySelector(".strip-track");
       var prev = strip.querySelector(".reel-arrow.prev");
       var next = strip.querySelector(".reel-arrow.next");
+      if (!track || !prev || !next) return;
+
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var auto = !reduce.matches;
+      var visible = false;
+      var paused = false;
+      var resumeTimer = 0;
+      var raf = 0;
+      var last = 0;
+      var speed = 36;
+
+      function gap() {
+        var style = getComputedStyle(track);
+        return parseFloat(style.columnGap || style.gap) || 20;
+      }
 
       function step() {
         var card = track.querySelector("figure");
-        return card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+        return (card ? card.getBoundingClientRect().width : 320) + gap();
+      }
+
+      function maxScroll() {
+        return Math.max(0, track.scrollWidth - track.clientWidth);
       }
 
       function sync() {
-        var end = track.scrollWidth - track.clientWidth - 2;
+        var end = maxScroll() - 2;
         prev.disabled = track.scrollLeft <= 2;
         next.disabled = track.scrollLeft >= end;
       }
 
+      function stopAuto() {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        last = 0;
+        track.classList.remove("is-auto");
+      }
+
+      function tick(now) {
+        if (!auto || !visible || paused) {
+          stopAuto();
+          return;
+        }
+        if (!last) last = now;
+        var dt = Math.min(40, now - last) / 1000;
+        last = now;
+        var end = maxScroll();
+        if (end <= 4) {
+          stopAuto();
+          return;
+        }
+        if (track.scrollLeft >= end - 1) {
+          track.scrollLeft = 0;
+        } else {
+          track.scrollLeft = track.scrollLeft + speed * dt;
+        }
+        sync();
+        raf = requestAnimationFrame(tick);
+      }
+
+      function startAuto() {
+        if (!auto || !visible || paused || raf) return;
+        if (maxScroll() <= 4) return;
+        track.classList.add("is-auto");
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      }
+
+      function hold(ms) {
+        paused = true;
+        stopAuto();
+        clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(function () {
+          paused = false;
+          startAuto();
+        }, ms || 2800);
+      }
+
       prev.addEventListener("click", function () {
+        hold(3600);
         track.scrollBy({ left: -step(), behavior: "smooth" });
       });
       next.addEventListener("click", function () {
+        hold(3600);
         track.scrollBy({ left: step(), behavior: "smooth" });
       });
       track.addEventListener("scroll", sync, { passive: true });
-      window.addEventListener("resize", sync);
+      track.addEventListener("pointerdown", function () { hold(4000); });
+      track.addEventListener("touchstart", function () { hold(4000); }, { passive: true });
+      track.addEventListener("wheel", function (event) {
+        if (Math.abs(event.deltaX) > 2 || Math.abs(event.deltaY) > 2) hold(4000);
+      }, { passive: true });
+      track.addEventListener("keydown", function () { hold(4000); });
+      window.addEventListener("resize", function () {
+        sync();
+        if (visible && !paused) startAuto();
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting && entries[0].intersectionRatio > 0.12;
+          if (visible) startAuto();
+          else stopAuto();
+        }, { threshold: [0, 0.12, 0.25, 0.5] }).observe(strip);
+      } else {
+        visible = true;
+        startAuto();
+      }
+      if (typeof reduce.addEventListener === "function") {
+        reduce.addEventListener("change", function () {
+          auto = !reduce.matches;
+          if (auto) startAuto();
+          else stopAuto();
+        });
+      }
       sync();
     });
   </script>
