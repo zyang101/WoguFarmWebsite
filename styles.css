@@ -23,12 +23,12 @@
   --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --city: #161917;
   --city-ink: #ebe6da;
-  /* Soft grain; light crinkles live in parchment tile */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.24 0 0 0 0 0.14 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Soft shade mottling — no crease lines */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.28 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --parchment: url("images/parchment.webp");
-  --wash: radial-gradient(120% 80% at 50% 0%, rgba(255, 248, 230, 0.2), transparent 55%),
-    radial-gradient(90% 70% at 100% 30%, rgba(140, 110, 70, 0.08), transparent 50%),
-    radial-gradient(80% 60% at 0% 80%, rgba(100, 78, 48, 0.07), transparent 45%);
+  --wash: radial-gradient(120% 80% at 50% 0%, rgba(255, 248, 230, 0.22), transparent 55%),
+    radial-gradient(90% 70% at 100% 30%, rgba(140, 110, 70, 0.1), transparent 52%),
+    radial-gradient(80% 60% at 0% 80%, rgba(100, 78, 48, 0.08), transparent 48%);
 }
 
 *,
@@ -48,7 +48,7 @@ body,
   background:
     var(--grain),
     var(--wash),
-    var(--parchment) center / 32rem auto repeat,
+    var(--parchment) center / 48rem auto repeat,
     var(--paper);
   background-attachment: fixed, fixed, fixed, fixed;
 }
@@ -546,7 +546,7 @@ h1 {
     url("images/ink-hills.webp") no-repeat right -3rem bottom -1.5rem / min(34rem, 85%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 32rem auto repeat,
+    var(--parchment) center / 48rem auto repeat,
     var(--paper);
 }
 
@@ -555,7 +555,7 @@ h1 {
     url("images/ink-brush.webp") no-repeat right -6rem top 1.5rem / min(50rem, 75%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 32rem auto repeat,
+    var(--parchment) center / 48rem auto repeat,
     var(--paper);
 }
 
@@ -564,7 +564,7 @@ h1 {
     url("images/ink-pavilion.webp") no-repeat right -5rem top -3rem / min(34rem, 50%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 32rem auto repeat,
+    var(--parchment) center / 48rem auto repeat,
     var(--paper);
 }
 
@@ -574,7 +574,7 @@ h1 {
     url("images/ink-hills.webp") no-repeat left -4rem bottom -1.5rem / min(40rem, 90%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 32rem auto repeat,
+    var(--parchment) center / 48rem auto repeat,
     var(--paper);
 }
 
@@ -1080,7 +1080,7 @@ h1 {
 .reserve {
   background:
     var(--grain),
-    var(--parchment) center / 32rem auto repeat,
+    var(--parchment) center / 48rem auto repeat,
     var(--paper);
   color: var(--ink);
   padding: 1.5rem 1.4rem 1.6rem;
