@@ -48,7 +48,7 @@ body,
   background:
     var(--grain),
     var(--wash),
-    var(--parchment) center / 42rem auto repeat,
+    var(--parchment) center / 32rem auto repeat,
     var(--paper);
   background-attachment: fixed, fixed, fixed, fixed;
 }
@@ -546,7 +546,7 @@ h1 {
     url("images/ink-hills.webp") no-repeat right -3rem bottom -1.5rem / min(34rem, 85%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 42rem auto repeat,
+    var(--parchment) center / 32rem auto repeat,
     var(--paper);
 }
 
@@ -555,7 +555,7 @@ h1 {
     url("images/ink-brush.webp") no-repeat right -6rem top 1.5rem / min(50rem, 75%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 42rem auto repeat,
+    var(--parchment) center / 32rem auto repeat,
     var(--paper);
 }
 
@@ -564,7 +564,7 @@ h1 {
     url("images/ink-pavilion.webp") no-repeat right -5rem top -3rem / min(34rem, 50%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 42rem auto repeat,
+    var(--parchment) center / 32rem auto repeat,
     var(--paper);
 }
 
@@ -574,7 +574,7 @@ h1 {
     url("images/ink-hills.webp") no-repeat left -4rem bottom -1.5rem / min(40rem, 90%) auto,
     var(--grain),
     var(--wash),
-    var(--parchment) center / 42rem auto repeat,
+    var(--parchment) center / 32rem auto repeat,
     var(--paper);
 }
 
@@ -1080,7 +1080,7 @@ h1 {
 .reserve {
   background:
     var(--grain),
-    var(--parchment) center / 42rem auto repeat,
+    var(--parchment) center / 32rem auto repeat,
     var(--paper);
   color: var(--ink);
   padding: 1.5rem 1.4rem 1.6rem;
